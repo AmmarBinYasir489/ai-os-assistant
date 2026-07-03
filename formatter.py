@@ -8,13 +8,15 @@ def format_system_data(results):
     ram = results.get("ram")
     if ram:
         lines.append(
-            f"Memory    : {ram['used_gb']} GB / {ram['total_gb']} GB ({ram['percent']}%)"
+            f"Memory    : {ram['used']:.1f} GB / {ram['total']:.1f} GB "
+            f"({ram['percent']}%, {ram['available']:.1f} GB available)"
         )
 
     disk = results.get("disk")
     if disk:
         lines.append(
-            f"Disk      : {disk['used_gb']} GB / {disk['total_gb']} GB ({disk['percent']}%)"
+            f"Disk      : {disk['used']:.1f} GB / {disk['total']:.1f} GB "
+            f"({disk['percent']}%, {disk['free']:.1f} GB free)"
         )
 
     processes = results.get("process")
@@ -25,7 +27,7 @@ def format_system_data(results):
 
         for process in processes:
             lines.append(
-                f"- {process['name']} ({process['memory_mb']} MB)"
+                f"- {process['name']} ({process['memory_mb']} MB RAM)"
             )
 
     return "\n".join(lines)

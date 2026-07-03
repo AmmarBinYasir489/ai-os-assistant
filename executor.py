@@ -1,4 +1,4 @@
-from registry import TOOLS
+from tool_registry import TOOLS
 
 
 def execute_tools(tool_names):

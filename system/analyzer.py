@@ -1,6 +1,9 @@
 def analyze(results):
     observations = []
 
+    if not results:
+        return ["No live system metrics were collected."]
+
     cpu = results.get("cpu")
     if cpu:
         usage = cpu["cpu_percent"]
