@@ -37,6 +37,16 @@ def format_system_data(results):
                 f"{process.get('cpu_percent', 0)}% CPU)"
             )
 
+    logs = results.get("logs")
+    if logs:
+        lines.append("")
+        lines.append("Recent Logs:")
+        for event in logs:
+            lines.append(
+                f"- [{event['log']}] {event['level']} {event['event_id']} "
+                f"from {event['provider']} at {event['time']}: {event['message']}"
+            )
+
     return "\n".join(lines)
 
 

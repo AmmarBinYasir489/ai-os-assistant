@@ -158,6 +158,33 @@ def _process_roles(processes):
     return roles[:4]
 
 
+def _log_insights(results):
+    logs = results.get("logs", [])
+    if not logs:
+        return []
+
+    errors = [
+        event for event in logs
+        if event.get("level", "").lower() == "error"
+    ]
+    warnings = [
+        event for event in logs
+        if event.get("level", "").lower() == "warning"
+    ]
+
+    insights = [
+        f"Recent logs include {len(errors)} errors and {len(warnings)} warnings."
+    ]
+
+    for event in logs[:3]:
+        insights.append(
+            f"{event['log']} {event['level']} {event['event_id']} from "
+            f"{event['provider']}: {event['message']}"
+        )
+
+    return insights
+
+
 def analyze(results):
     if not results:
         return {
@@ -193,6 +220,7 @@ def analyze(results):
 
     process_insights = _process_insights(results)
     process_insights.extend(_process_roles(results.get("process", [])))
+    process_insights.extend(_log_insights(results))
     observations = [
         f"Top bottleneck is {bottlenecks[0]['name']} "
         f"with score {bottlenecks[0]['score']}/100."
