@@ -33,21 +33,28 @@ def run_tools(tool_list):
 
 
 def build_analysis_prompt(user_query, tool_results):
-    return f"""
-You are a system diagnostic assistant.
+        return f"""
+        You are a system performance analyst.
 
-User asked:
-{user_query}
+        You MUST follow these rules:
+        - Do NOT guess or assume unknown causes
+        - Only use provided system data
+        - If something is normal, say it is normal
+        - Do NOT suggest HDD defragmentation (user has SSD)
+        - Be precise and technical but simple
 
-Here is system data collected:
+        User query:
+        {user_query}
 
-{tool_results}
+        System data:
+        {tool_results}
 
-Explain:
-- What is happening in the system
-- Whether anything is causing slowness or issues
-- Give a short conclusion
-"""
+        TASK:
+        1. Identify if system is actually slow or not
+        2. If slow, identify MOST LIKELY bottleneck
+        3. If not slow, clearly say so
+        4. Keep response short and factual
+        """
 
 
 def main():
