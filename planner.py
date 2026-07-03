@@ -11,6 +11,12 @@ VALID_TOOLS = set(DEFAULT_TOOLS)
 def _heuristic_plan(user_query: str):
     query = user_query.lower()
 
+    def has_word(*words):
+        return any(
+            re.search(rf"\b{re.escape(word)}\b", query)
+            for word in words
+        )
+
     performance_words = [
         "slow",
         "lag",
@@ -20,17 +26,17 @@ def _heuristic_plan(user_query: str):
         "performance",
     ]
 
-    if any(word in query for word in performance_words):
+    if has_word(*performance_words):
         return {"tools": DEFAULT_TOOLS}
 
     tools = []
-    if "cpu" in query or "processor" in query:
+    if has_word("cpu", "processor"):
         tools.append("cpu")
-    if "ram" in query or "memory" in query:
+    if has_word("ram", "memory"):
         tools.append("ram")
-    if "disk" in query or "storage" in query or "space" in query:
+    if has_word("disk", "storage", "space"):
         tools.append("disk")
-    if "process" in query or "app" in query or "program" in query:
+    if has_word("process", "processes", "app", "apps", "program", "programs"):
         tools.append("process")
 
     return {"tools": tools}
