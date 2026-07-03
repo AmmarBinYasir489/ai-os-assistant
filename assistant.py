@@ -2,7 +2,7 @@ from planner import plan
 from llm import ask_llm
 
 from executor import execute_tools
-from formatter import format_system_data
+from formatter import format_diagnosis, format_system_data
 from system.info import get_system_info
 from system.analyzer import analyze
 from prompts import ANALYSIS_PROMPT
@@ -35,15 +35,18 @@ def main():
         # STEP 4: SYSTEM INFO (static context)
         system_info = get_system_info()
 
-        # STEP 5: RULE-BASED ANALYSIS
-        observations = analyze(tool_results)
+        # STEP 5: SYSTEM INTELLIGENCE ANALYSIS
+        diagnosis = analyze(tool_results)
+
+        print("\n[Intelligence]")
+        print(format_diagnosis(diagnosis))
 
         # STEP 6: BUILD FINAL PROMPT
         prompt = ANALYSIS_PROMPT.format(
             question=user,
             system_info=system_info,
             metrics=formatted_metrics,
-            observations="\n".join(observations),
+            observations=format_diagnosis(diagnosis),
         )
 
         # STEP 7: LLM RESPONSE

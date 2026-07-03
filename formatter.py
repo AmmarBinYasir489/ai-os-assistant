@@ -18,6 +18,10 @@ def format_system_data(results):
             f"Disk      : {disk['used']:.1f} GB / {disk['total']:.1f} GB "
             f"({disk['percent']}%, {disk['free']:.1f} GB free)"
         )
+        lines.append(
+            f"Disk I/O  : {disk.get('read_mb_s', 0)} MB/s read, "
+            f"{disk.get('write_mb_s', 0)} MB/s write"
+        )
 
     processes = results.get("process")
 
@@ -27,7 +31,35 @@ def format_system_data(results):
 
         for process in processes:
             lines.append(
-                f"- {process['name']} ({process['memory_mb']} MB RAM)"
+                f"- {process['name']} "
+                f"(PID {process.get('pid', 'n/a')}, "
+                f"{process['memory_mb']} MB RAM, "
+                f"{process.get('cpu_percent', 0)}% CPU)"
             )
+
+    return "\n".join(lines)
+
+
+def format_diagnosis(diagnosis):
+    if not diagnosis:
+        return "No diagnosis available."
+
+    lines = [
+        f"Verdict    : {diagnosis['verdict']}",
+        f"Confidence : {diagnosis['confidence']}%",
+        "",
+        "Bottleneck Ranking:",
+    ]
+
+    for item in diagnosis["bottlenecks"]:
+        lines.append(
+            f"- {item['name']}: {item['score']}/100 ({item['severity']}) - {item['reason']}"
+        )
+
+    if diagnosis["process_insights"]:
+        lines.append("")
+        lines.append("Process Insights:")
+        for insight in diagnosis["process_insights"]:
+            lines.append(f"- {insight}")
 
     return "\n".join(lines)

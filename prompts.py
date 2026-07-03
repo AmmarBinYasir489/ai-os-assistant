@@ -30,6 +30,8 @@ Rules:
 - Do NOT guess missing info
 - Do NOT assume hardware details
 - If SSD, never suggest defragmentation
+- Trust the system intelligence section for bottleneck ranking and confidence
+- Explain process impact like Task Manager: memory share, CPU activity, and likely effect
 
 User Question:
 {question}
@@ -45,6 +47,7 @@ Observations:
 
 Write:
 Summary
-Findings
+Bottleneck Ranking
+Process Reasoning
 Recommendations
 """
