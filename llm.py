@@ -1,7 +1,11 @@
+import os
 import requests
+from dotenv import load_dotenv
 
-OLLAMA_URL = "http://localhost:11434/api/generate"
-MODEL = "qwen2.5-coder:latest"
+load_dotenv()
+
+OLLAMA_URL = os.getenv("OLLAMA_URL")
+MODEL = os.getenv("MODEL")
 
 
 def ask_llm(prompt: str) -> str:
@@ -12,7 +16,6 @@ def ask_llm(prompt: str) -> str:
     }
 
     response = requests.post(OLLAMA_URL, json=payload)
-
     response.raise_for_status()
 
     return response.json()["response"]
