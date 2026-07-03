@@ -18,4 +18,4 @@ def ask_llm(prompt: str) -> str:
     response = requests.post(OLLAMA_URL, json=payload)
     response.raise_for_status()
 
-    return response.json()["response"]
+    return response.json()["response"].strip()
