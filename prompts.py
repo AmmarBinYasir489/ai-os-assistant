@@ -54,8 +54,10 @@ Observations:
 {observations}
 
 Write:
-Summary
-Bottleneck Ranking
-Process Reasoning
-Recommendations
+- Summary: one sentence
+- Bottleneck: name the top bottleneck and score
+- Process Reasoning: one short sentence about the top process
+- Recommendations: 2 safe bullet points
+
+Keep the full response under 110 words. Finish the final sentence completely.
 """

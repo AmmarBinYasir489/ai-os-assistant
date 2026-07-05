@@ -58,6 +58,10 @@ def _merge_tools(planned_tools, fallback_tools):
 
 
 def plan(user_query: str):
+    fallback = _heuristic_plan(user_query)
+    if fallback["tools"]:
+        return fallback
+
     prompt = f"""
 {PLANNER_PROMPT}
 
@@ -66,8 +70,6 @@ USER QUERY:
 """
 
     response = ask_llm(prompt).strip()
-
-    fallback = _heuristic_plan(user_query)
 
     try:
         result = json.loads(response)

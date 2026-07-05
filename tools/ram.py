@@ -4,8 +4,8 @@ def get_memory():
     mem = psutil.virtual_memory()
 
     return {
-        "total": mem.total / (1024**3),
-        "used": mem.used / (1024**3),
-        "available": mem.available / (1024**3),
-        "percent": mem.percent
+        "total_gb": round(mem.total / (1024**3), 1),
+        "used_gb": round(mem.used / (1024**3), 1),
+        "available_gb": round(mem.available / (1024**3), 1),
+        "percent": round(mem.percent, 1)
     }
